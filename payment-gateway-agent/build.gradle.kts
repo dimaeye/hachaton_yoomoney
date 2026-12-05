@@ -1,0 +1,20 @@
+apply(plugin = "org.jetbrains.kotlin.plugin.jpa")
+
+dependencies {
+    implementation(libs.spring.boot.starter.webflux)
+    implementation(libs.spring.boot.starter.data.jpa)
+    implementation(libs.a2a.server.autoconfigure)
+    implementation(libs.spring.ai.starter.model.deepseek)
+    implementation(libs.reactor.kotlin.extensions)
+    implementation(libs.kotlin.reflect)
+    implementation(libs.kotlinx.coroutines.reactor)
+    implementation(libs.mcp.client.webflux)
+    implementation(libs.jackson.module.kotlin)
+    runtimeOnly(libs.h2)
+    testImplementation(libs.spring.boot.starter.webflux.test)
+    testImplementation(libs.spring.boot.starter.data.jpa.test)
+    testImplementation(libs.kotlin.test.junit5)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testRuntimeOnly(libs.junit.platform.launcher)
+    testRuntimeOnly(libs.h2)
+}

@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: payment-gateway-agent
+  webflux:
+    base-path: /payment-gateway-agent/a2a
+  datasource:
+    url: jdbc:h2:mem:payment_gateway;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false
+  ai:
+    deepseek:
+      api-key: ${MY_DEEPSEEK_API_KEY}
+      base-url: https://api.deepseek.com
+      chat:
+        options:
+          model: deepseek-v4-flash
+    a2a:
+      server:
+        enabled: true
+a2a:
+  authorization:
+    required: false
+server:
+  port: 8081
+
+payment-gateway:
+  agent:
+    name: Payment Gateway Agent
+    description: A2A payment gateway for creating payments and refunds and checking their status.
+    version: 1.0.0
+    public-url: ${PAYMENT_GATEWAY_AGENT_PUBLIC_URL:http://localhost:8081/payment-gateway-agent/a2a/}
+  yookassa:
+    mcp:
+      url: https://mcp.yookassa.ru/hackathon
+      shop-id: ${YOO_KASSA_SHOP_ID}
+      token: ${YOO_KASSA_MCP_TOKEN}
+      connect-timeout: 10s
+  aggregators:
+    YOOKASSA:
+      payment-method: bank_card
+      confirmation-url: ${YOOKASSA_CONFIRMATION_URL:https://example.test/confirm}
+      return-url: ${YOOKASSA_RETURN_URL:https://example.test/return}
+      currency-id: 643
